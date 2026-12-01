@@ -27,6 +27,7 @@ export type Database = {
           reserved_at: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           buyer_email?: string | null
           buyer_name?: string | null
@@ -60,6 +61,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -82,6 +84,7 @@ export type Database = {
           payment_id: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           number?: number | null
           payment_id?: string | null
@@ -103,7 +106,10 @@ export type Database = {
         }
         Returns: boolean
       }
-      release_expired_reservations: { Args: never; Returns: undefined }
+      release_expired_reservations: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
     }
     Enums: {
       app_role: "admin" | "user"
